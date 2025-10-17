@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+
+<head>
+    <title>Admin Login</title>
+    <link rel="stylesheet" href="login.css">
+    <script type="text/javascript">
+        function validate()
+        {
+            checkid = myform.id.value;
+            if (checkid.length === 0) {
+                alert("Please enter your ID!");
+                return false;
+            } else if (isNaN(checkid)) {
+                alert("Your ID must contain only numbers!");
+                return false;
+            } else if (checkid.length !== 10) {
+                alert("Your ID must be exactly 10 digits!");
+                return false;
+            }
+
+            password = myform.password.value;
+            if (password.length === 0) {
+                alert("Please enter your password!");
+                return false;
+            }
+
+            return true; 
+
+        }
+    </script>
+
+
+</head>
+
+<body>
+    <div class="wrapper">
+        <form action="adminlogin.php" method="post" onsubmit="return validate()">
+            <h1> Login </h1>
+            
+            <div class = "inp">
+                <input type="text" placeholder="ID" name="id" maxlength="10">
+
+            </div>
+
+            <div class = "inp">
+                <input type="password" placeholder= "Password" name="password">
+
+            </div>
+
+            <div class = "fgt">
+                <label><input type="checkbox"> Remember me</label>
+            </div>
+
+            <br>
+            <button type = "submit" onclick="location.href='http://localhost/tse/adminhome.html'" class="btn" > Login </button>  
+        
+                </p>
+            </div>
+        </form>
+    </div>
+</body>
+
+</html>

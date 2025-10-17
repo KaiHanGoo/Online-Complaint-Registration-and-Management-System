@@ -1,0 +1,37 @@
+CREATE TABLE admin (
+  Admin_ID int(10) NOT NULL,
+  Admin_Username varchar(50) NOT NULL,
+  Admin_Password varchar(50) NOT NULL,
+  PRIMARY KEY (Admin_ID)
+);
+
+CREATE TABLE student (
+  Student_ID int(10) NOT NULL,
+  Student_Username varchar(50) NOT NULL,
+  Student_Password varchar(50) NOT NULL,
+  Student_Email varchar(100) NOT NULL,
+  Student_RegDate date NOT NULL,
+  PRIMARY KEY (Student_ID)
+);
+
+CREATE TABLE complaint (
+  Complaint_ID int(10) NOT NULL,
+  Complaint_Category varchar(30) NOT NULL,
+  Complaint_Description blob NOT NULL,
+  Complaint_RegDate date NOT NULL,
+  Student_ID int(10) DEFAULT NULL,
+  Admin_ID int(10) DEFAULT NULL,
+  PRIMARY KEY (Complaint_ID),
+  FOREIGN KEY (Student_ID) REFERENCES student (Student_ID),
+  FOREIGN KEY (Admin_ID) REFERENCES admin (Admin_ID)
+);
+
+CREATE TABLE complaint_detail (
+  Complaint_Detail_ID int(10) NOT NULL AUTO_INCREMENT,
+  Complaint_Status varchar(20) DEFAULT NULL,
+  Complaint_ID int(10) DEFAULT NULL,
+  PRIMARY KEY (Complaint_Detail_ID),
+  FOREIGN KEY (Complaint_ID) REFERENCES complaint (Complaint_ID)
+);
+
+INSERT INTO admin (Admin_ID, Admin_Username, Admin_Password) VALUES (12345667, 'Chong Min Ngee', 'admin123@');

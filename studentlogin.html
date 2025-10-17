@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+
+<head>
+    <title>Student Login</title>
+    <link rel="stylesheet" href="login.css">
+    <script type="text/javascript">
+        function validate()
+        {
+            checkid = myform.id.value;
+            if (checkid.length === 0) {
+                alert("Please enter your ID!");
+                return false;
+            } else if (isNaN(checkid)) {
+                alert("Your ID must contain only numbers!");
+                return false;
+            } else if (checkid.length !== 10) {
+                alert("Your ID must be exactly 10 digits!");
+                return false;
+            }
+
+            password = myform.password.value;
+            if (password.length === 0) {
+                alert("Please enter your password!");
+                return false;
+            }
+
+            return true; 
+
+        }
+    </script>
+
+
+</head>
+
+<body>
+    <div class="wrapper">
+        <form action="studentlogin.php" method="post" onsubmit="return validate()">
+            <h1> Login </h1>
+            
+            <div class = "inp">
+                <input type="text" placeholder="ID" name="id" maxlength="10">
+
+            </div>
+
+            <div class = "inp">
+                <input type="password" placeholder="Password" name="password">
+
+            </div>
+
+            <div class = "fgt">
+                <label><input type="checkbox"> Remember me</label>
+                <a href = "studentfgtpass.html" > Forgot Password</a>
+            </div>
+
+            <br>
+            <button type = "submit"  class="btn" > Login </button>  
+        
+            <div class="reg">
+                <p>Don't have any account?
+                <a href = "studentregister.html" > Register </a>
+                </p>
+            </div>
+        </form>
+    </div>
+</body>
+
+</html>

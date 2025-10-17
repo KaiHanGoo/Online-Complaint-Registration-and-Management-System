@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+
+<head>
+    
+    <title>YeYe Complaint Form</title>
+
+
+    <link rel="stylesheet" href= "complaint.css">
+
+</head>
+
+<body>
+    <div class="w">
+        <form action="complaint.php", method="post">
+            <div class = "header">
+                <h1><b>Complaint Form</b></h1>
+                <br>
+                    <p>Please send us details about the incident you would like to report. Our Complaint Center will analyze your complaint and take the appropriate measures 
+                      in order that the reported situation will not occur at any other time in the future.</p>
+                      <br>
+                      <hr>
+            </div>
+            
+            <br><br>
+        
+            <div class="form">
+                <label for="id"><b>ID:</b></label>
+                <input type="text" class="form" id="id" placeholder="example:1211101245" name="id" required>
+              </div>
+        
+             <br>
+           
+            <div id="formsection">
+                <label><b>What is the category of complaint you are facing? Pick one</b></label>
+                <div class="select" required>
+                    <p><input type="radio" name="category" value="teacher"> Teacher-related concerns</p>
+                    <p><input type="radio" name="category" value="facility"> Facility-related issues</p>
+                    <p><input type="radio" name="category" value="academic"> Academic matters</p>
+                    <p><input type="radio" name="category" value="financial"> Financial issues</p>
+                    <p><input type="radio" name="category" value="safety"> Safety concerns</p>
+                    <p><input type="radio" name="category" value="food"> Food-related complaint</p>
+                    <p><input type="radio" name="category" value="clubsociety"> Club and Society concerns</p>
+                </div>
+              </div>
+            
+        
+            <br>
+            <br>
+        
+            <label for="subject"><b>Complaint Details:</b></label>
+            <textarea id="subject" name="details" placeholder="Write down your comment!!!" style="height:200px" required></textarea>
+        
+        
+            <button type="submit" class="btn" >Submit</button>
+            
+        
+            </form>
+        </div>
+        
+</body>
+        
+</html>
